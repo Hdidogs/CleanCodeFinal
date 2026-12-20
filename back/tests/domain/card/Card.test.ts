@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { Card, type NewCard } from "../../../src/domain/card/Card.js";
+import { InvalidCardError } from "../../../src/domain/card/InvalidCardError.js";
+
+const validCard: NewCard = {
+  id: "3f0c8a52-6d0e-4b1a-9a53-0d3b7f5f2c11",
+  ownerId: "owner-1",
+  module: "src/order/OrderService.ts",
+  metricCode: "CYCLOMATIC_COMPLEXITY",
+  threshold: 10,
+  tags: ["back", "domain"],
+};
+
+describe("Card creation", () => {
+  it("keeps the submitted information", () => {
+    const card = Card.create(validCard);
+
+    expect(card.id).toBe(validCard.id);
+    expect(card.ownerId).toBe(validCard.ownerId);
+    expect(card.module.value).toBe(validCard.module);
+    expect(card.metric.code).toBe(validCard.metricCode);
+    expect(card.threshold.value).toBe(validCard.threshold);
+    expect(card.tags.values).toEqual(validCard.tags);
+  });
+
+  it("starts at level 1", () => {
+    expect(Card.create(validCard).level).toBe("LEVEL_1");
+  });
+
+  it("has never been reviewed", () => {
+    expect(Card.create(validCard).lastReviewDate).toBeNull();
+  });
+
+  it.each([
+    { reason: "a blank module", invalidField: { module: " " } },
+    { reason: "an unknown metric", invalidField: { metricCode: "UNKNOWN" } },
+    { reason: "a threshold of zero", invalidField: { threshold: 0 } },
+  ])("is rejected with $reason", ({ invalidField }) => {
+    expect(() => Card.create({ ...validCard, ...invalidField })).toThrow(
+      InvalidCardError,
+    );
+  });
+});
