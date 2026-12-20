@@ -17,7 +17,21 @@ describe("Tags", () => {
     ]);
   });
 
-  it("can be empty", () => {
-    expect(Tags.from([]).values).toEqual([]);
+  it("is empty without any usable label", () => {
+    expect(Tags.from([" "]).isEmpty()).toBe(true);
+  });
+
+  it("is not empty with a label", () => {
+    expect(Tags.from(["back"]).isEmpty()).toBe(false);
+  });
+
+  it("matches tags sharing at least one label", () => {
+    const tags = Tags.from(["back", "domain"]);
+
+    expect(tags.hasAnyOf(Tags.from(["front", "domain"]))).toBe(true);
+  });
+
+  it("does not match tags without a shared label", () => {
+    expect(Tags.from(["back"]).hasAnyOf(Tags.from(["front"]))).toBe(false);
   });
 });

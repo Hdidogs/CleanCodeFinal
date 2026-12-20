@@ -7,4 +7,12 @@ export class Tags {
       .filter((label) => label !== "");
     return new Tags([...new Set(cleanedLabels)]);
   }
+
+  isEmpty(): boolean {
+    return this.values.length === 0;
+  }
+
+  hasAnyOf(otherTags: Tags): boolean {
+    return this.values.some((value) => otherTags.values.includes(value));
+  }
 }
