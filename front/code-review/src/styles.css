@@ -136,3 +136,36 @@ body {
 .metric-display__threshold {
   font-variant-numeric: tabular-nums;
 }
+
+.evaluation {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+.evaluation--conform {
+  background: #e8f5e9;
+  color: #1b5e20;
+  font-weight: 600;
+}
+
+.evaluation--minor {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  background: #fff8e1;
+  color: #8d6e00;
+}
+
+.evaluation--major {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  background: #ffebee;
+  color: #b71c1c;
+}
+
+.evaluation dd {
+  margin: 0;
+  font-weight: 600;
+}
