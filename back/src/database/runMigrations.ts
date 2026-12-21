@@ -1,13 +1,12 @@
 import { fileURLToPath } from "node:url";
-import pg from "pg";
-import { databaseUrl } from "./config.js";
 import { migrate } from "./migrate.js";
+import { createPool } from "./pool.js";
 
 const MIGRATIONS_DIRECTORY = fileURLToPath(
   new URL("../../migrations", import.meta.url),
 );
 
-const pool = new pg.Pool({ connectionString: databaseUrl() });
+const pool = createPool();
 
 try {
   const applied = await migrate(pool, MIGRATIONS_DIRECTORY);

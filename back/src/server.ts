@@ -1,9 +1,12 @@
 import { createApp } from "./app.js";
-import { InMemoryCardRepository } from "./repositories/InMemoryCardRepository.js";
+import { createPool } from "./database/pool.js";
+import { PostgresCardRepository } from "./repositories/PostgresCardRepository.js";
 
 const PORT = 8080;
 
-createApp({ cardRepository: new InMemoryCardRepository() }).listen(
+const pool = createPool();
+
+createApp({ cardRepository: new PostgresCardRepository(pool) }).listen(
   PORT,
   (error) => {
     if (error) {
