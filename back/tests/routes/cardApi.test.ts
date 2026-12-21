@@ -3,6 +3,7 @@ import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "../../src/app.js";
 import { InMemoryCardRepository } from "../../src/repositories/InMemoryCardRepository.js";
+import { InMemoryReviewSessionRepository } from "../../src/repositories/InMemoryReviewSessionRepository.js";
 
 const UUID_V4 =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -19,7 +20,10 @@ const errorBody = { message: expect.stringMatching(/.+/) };
 let app: Express;
 
 beforeEach(() => {
-  app = createApp({ cardRepository: new InMemoryCardRepository() });
+  app = createApp({
+    cardRepository: new InMemoryCardRepository(),
+    reviewSessionRepository: new InMemoryReviewSessionRepository(),
+  });
 });
 
 describe("POST /cards", () => {
@@ -151,7 +155,12 @@ describe("API access", () => {
       new Error("secret detail"),
     );
 
-    const response = await request(createApp({ cardRepository: failingRepository })).get("/cards");
+    const response = await request(
+      createApp({
+        cardRepository: failingRepository,
+        reviewSessionRepository: new InMemoryReviewSessionRepository(),
+      }),
+    ).get("/cards");
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual({

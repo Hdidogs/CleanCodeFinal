@@ -2,12 +2,16 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../../src/app.js";
 import { InMemoryCardRepository } from "../../src/repositories/InMemoryCardRepository.js";
+import { InMemoryReviewSessionRepository } from "../../src/repositories/InMemoryReviewSessionRepository.js";
 
 describe("GET /metrics", () => {
   it("returns the five metrics of the contract", async () => {
-    const response = await request(createApp({ cardRepository: new InMemoryCardRepository() })).get(
-      "/metrics",
-    );
+    const response = await request(
+      createApp({
+        cardRepository: new InMemoryCardRepository(),
+        reviewSessionRepository: new InMemoryReviewSessionRepository(),
+      }),
+    ).get("/metrics");
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual([

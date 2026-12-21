@@ -4,12 +4,13 @@ import * as OpenApiValidator from "express-openapi-validator";
 import type { Pool } from "pg";
 import { createApp } from "../../src/app.js";
 import { PostgresCardRepository } from "../../src/repositories/PostgresCardRepository.js";
+import { PostgresReviewSessionRepository } from "../../src/repositories/PostgresReviewSessionRepository.js";
 
 export const SWAGGER_PATH = fileURLToPath(
   new URL("../../../Swagger.yaml", import.meta.url),
 );
 
-export function createContractApp(pool: Pool): Express {
+export function createContractApp(pool: Pool, today?: () => string): Express {
   const app = express();
   app.use(
     OpenApiValidator.middleware({
@@ -19,6 +20,12 @@ export function createContractApp(pool: Pool): Express {
       ignoreUndocumented: true,
     }),
   );
-  app.use(createApp({ cardRepository: new PostgresCardRepository(pool) }));
+  app.use(
+    createApp({
+      cardRepository: new PostgresCardRepository(pool),
+      reviewSessionRepository: new PostgresReviewSessionRepository(pool),
+      today,
+    }),
+  );
   return app;
 }
