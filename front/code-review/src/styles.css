@@ -312,3 +312,54 @@ body {
   font: inherit;
   cursor: pointer;
 }
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e4e7eb;
+}
+
+.card-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-list__date {
+  color: #616e7c;
+  font-size: 13px;
+}
+
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-filter__tag {
+  padding: 4px 10px;
+  border: 1px solid #9fb3c8;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tag-filter__tag[aria-pressed="true"] {
+  border-color: #0b4f8a;
+  background: #0b4f8a;
+  color: #fff;
+}
