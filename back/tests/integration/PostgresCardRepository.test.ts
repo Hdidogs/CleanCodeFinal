@@ -62,4 +62,18 @@ describe("PostgresCardRepository", () => {
 
     expect(found?.lastReviewDate).toBe("2026-01-31");
   });
+
+  it("finds a card by id", async () => {
+    await repository.save(Card.create(newCard));
+
+    expect(await repository.findById("anonymous", newCard.id)).toEqual(
+      Card.create(newCard),
+    );
+    expect(
+      await repository.findById(
+        "anonymous",
+        "11111111-1111-4111-8111-111111111111",
+      ),
+    ).toBeUndefined();
+  });
 });

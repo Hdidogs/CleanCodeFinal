@@ -31,4 +31,14 @@ describe("InMemoryCardRepository", () => {
 
     expect(await cardRepository.findByOwner("owner-1")).toEqual([updatedCard]);
   });
+
+  it("finds a card by id for its owner", async () => {
+    const cardRepository = new InMemoryCardRepository();
+    const card = cardWith("card-1", "owner-1");
+    await cardRepository.save(card);
+
+    expect(await cardRepository.findById("owner-1", "card-1")).toBe(card);
+    expect(await cardRepository.findById("owner-2", "card-1")).toBeUndefined();
+    expect(await cardRepository.findById("owner-1", "missing")).toBeUndefined();
+  });
 });
