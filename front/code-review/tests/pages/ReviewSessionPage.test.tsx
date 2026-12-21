@@ -2,11 +2,13 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../../src/api/client";
+import * as metricApi from "../../src/api/metricApi";
 import * as reviewApi from "../../src/api/reviewApi";
 import { ToastProvider } from "../../src/notifications/ToastProvider";
 import { ReviewSessionPage } from "../../src/pages/ReviewSessionPage";
 import { card, complexity, evaluation } from "../review/fixtures";
 
+vi.mock("../../src/api/metricApi");
 vi.mock("../../src/api/reviewApi");
 
 function renderPage() {
@@ -42,7 +44,7 @@ async function reviewCurrentCard(nextLevel: "LEVEL_2" | "LEVEL_3") {
 describe("ReviewSessionPage", () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    vi.mocked(reviewApi.getMetrics).mockResolvedValue([complexity]);
+    vi.mocked(metricApi.getMetrics).mockResolvedValue([complexity]);
     vi.mocked(reviewApi.evaluateMeasure).mockResolvedValue(evaluation());
   });
 
@@ -80,7 +82,7 @@ describe("ReviewSessionPage", () => {
   });
 
   it("notifies other errors and lets the user retry", async () => {
-    vi.mocked(reviewApi.getMetrics).mockRejectedValue(
+    vi.mocked(metricApi.getMetrics).mockRejectedValue(
       new ApiError(0, "Impossible de joindre le serveur."),
     );
     renderPage();

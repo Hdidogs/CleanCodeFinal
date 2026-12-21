@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ApiError, errorMessage } from "../api/client";
-import { getMetrics, startReviewSession } from "../api/reviewApi";
+import { getMetrics } from "../api/metricApi";
+import { startReviewSession } from "../api/reviewApi";
 import type { Card, Metric } from "../api/types";
 import { useToast } from "../notifications/ToastProvider";
 import { ReviewCardFlow } from "../review/ReviewCardFlow";

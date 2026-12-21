@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   evaluateMeasure,
-  getMetrics,
   reviewCard,
   startReviewSession,
 } from "../../src/api/reviewApi";
@@ -18,13 +17,6 @@ function mockFetch(body: unknown) {
 describe("reviewApi", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
-  });
-
-  it("gets metrics", async () => {
-    const fetchMock = mockFetch([]);
-
-    expect(await getMetrics()).toEqual([]);
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("http://localhost:8080/metrics");
   });
 
   it("starts a review session without body", async () => {
