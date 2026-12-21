@@ -303,3 +303,12 @@ body {
   padding-left: 18px;
   color: #c62828;
 }
+
+.tag-list__button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
