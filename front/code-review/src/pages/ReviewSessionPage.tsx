@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ApiError } from "../api/client";
+import { ApiError, errorMessage } from "../api/client";
 import { getMetrics, startReviewSession } from "../api/reviewApi";
 import type { Card, Metric } from "../api/types";
 import { useToast } from "../notifications/ToastProvider";
@@ -29,7 +29,7 @@ export function ReviewSessionPage() {
         setPhase("conflict");
         return;
       }
-      notifyError(error instanceof Error ? error.message : String(error));
+      notifyError(errorMessage(error));
       setPhase("idle");
     }
   }

@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from "react";
+import { errorMessage } from "../api/client";
 import { evaluateMeasure, reviewCard } from "../api/reviewApi";
 import type { Card, Evaluation, Metric, ReviewOutcome } from "../api/types";
 import { LevelBadge } from "../components/LevelBadge";
@@ -37,7 +38,7 @@ export function ReviewCardFlow({
     try {
       await action();
     } catch (error) {
-      notifyError(error instanceof Error ? error.message : String(error));
+      notifyError(errorMessage(error));
     } finally {
       setPending(false);
     }
