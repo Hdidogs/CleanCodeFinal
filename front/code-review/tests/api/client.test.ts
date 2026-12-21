@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { API_BASE_URL, ApiError, apiClient } from "../../src/api/client";
+import {
+  API_BASE_URL,
+  ApiError,
+  apiClient,
+  errorMessage,
+} from "../../src/api/client";
 
 function mockFetch(status: number, body?: unknown) {
   const fetchMock = vi.fn(
@@ -85,5 +90,14 @@ describe("apiClient", () => {
       status: 0,
       message: "Impossible de joindre le serveur.",
     });
+  });
+});
+
+describe("errorMessage", () => {
+  it("returns the message of errors and stringifies anything else", () => {
+    expect(errorMessage(new ApiError(400, "Mesure invalide."))).toBe(
+      "Mesure invalide.",
+    );
+    expect(errorMessage("boom")).toBe("boom");
   });
 });
