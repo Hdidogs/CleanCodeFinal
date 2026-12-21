@@ -1,22 +1,36 @@
-export type MetricCode =
-  | "TEST_COVERAGE"
-  | "CYCLOMATIC_COMPLEXITY"
-  | "FUNCTION_LENGTH"
-  | "PARAMETER_COUNT"
-  | "DUPLICATION_RATE";
+export const METRIC_CODES = [
+  "TEST_COVERAGE",
+  "CYCLOMATIC_COMPLEXITY",
+  "FUNCTION_LENGTH",
+  "PARAMETER_COUNT",
+  "DUPLICATION_RATE",
+] as const;
 
-export type Comparison = "AT_LEAST" | "AT_MOST";
+export type MetricCode = (typeof METRIC_CODES)[number];
 
-export type Level =
-  | "LEVEL_1"
-  | "LEVEL_2"
-  | "LEVEL_3"
-  | "LEVEL_4"
-  | "LEVEL_5"
-  | "LEVEL_6"
-  | "STABILIZED";
+export const COMPARISONS = ["AT_LEAST", "AT_MOST"] as const;
 
-export type Conformity = "CONFORM" | "MINOR_DEVIATION" | "MAJOR_DEVIATION";
+export type Comparison = (typeof COMPARISONS)[number];
+
+export const LEVELS = [
+  "LEVEL_1",
+  "LEVEL_2",
+  "LEVEL_3",
+  "LEVEL_4",
+  "LEVEL_5",
+  "LEVEL_6",
+  "STABILIZED",
+] as const;
+
+export type Level = (typeof LEVELS)[number];
+
+export const CONFORMITIES = [
+  "CONFORM",
+  "MINOR_DEVIATION",
+  "MAJOR_DEVIATION",
+] as const;
+
+export type Conformity = (typeof CONFORMITIES)[number];
 
 export interface Metric {
   code: MetricCode;
