@@ -1,3 +1,4 @@
+import type { Level } from "../../domain/card/Level.js";
 import type { Evaluation } from "../../domain/review/evaluate.js";
 import type { ReviewOutcome } from "../../domain/review/reviewCard.js";
 import type { StartedReviewSession } from "../../services/review/StartReviewSession.js";
@@ -11,7 +12,7 @@ export interface ReviewSessionResponse {
 export interface ReviewOutcomeResponse {
   readonly card: CardResponse;
   readonly evaluation: Evaluation;
-  readonly previousLevel: string;
+  readonly previousLevel: Level;
   readonly waived: boolean;
 }
 
