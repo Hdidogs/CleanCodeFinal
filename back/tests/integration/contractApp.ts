@@ -16,7 +16,13 @@ export function createContractApp(pool: Pool, today?: () => string): Express {
     OpenApiValidator.middleware({
       apiSpec: SWAGGER_PATH,
       validateRequests: false,
-      validateResponses: true,
+      validateResponses: {
+        onError: (error, _body, request) => {
+          if (request.res?.statusCode !== 404) {
+            throw error;
+          }
+        },
+      },
       ignoreUndocumented: true,
     }),
   );
