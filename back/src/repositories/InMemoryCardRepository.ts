@@ -13,4 +13,9 @@ export class InMemoryCardRepository implements CardRepository {
       (card) => card.ownerId === ownerId,
     );
   }
+
+  async findById(ownerId: string, id: string): Promise<Card | undefined> {
+    const card = this.cardsById.get(id);
+    return card?.ownerId === ownerId ? card : undefined;
+  }
 }
