@@ -1,6 +1,7 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { migrate } from "../../src/database/migrate.js";
-import { MIGRATIONS_DIRECTORY, createTestPool } from "./testDatabase.js";
+import { MIGRATIONS_DIRECTORY } from "../../src/database/migrationsDirectory.js";
+import { createTestPool } from "./testDatabase.js";
 
 const pool = createTestPool();
 

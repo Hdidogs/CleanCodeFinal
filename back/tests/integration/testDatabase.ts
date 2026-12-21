@@ -1,13 +1,9 @@
-import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { migrate } from "../../src/database/migrate.js";
+import { MIGRATIONS_DIRECTORY } from "../../src/database/migrationsDirectory.js";
 
 const DEFAULT_TEST_DATABASE_URL =
   "postgres://postgres:postgres@localhost:5433/code_review_test";
-
-export const MIGRATIONS_DIRECTORY = fileURLToPath(
-  new URL("../../migrations", import.meta.url),
-);
 
 export function createTestPool(): pg.Pool {
   return new pg.Pool({

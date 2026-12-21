@@ -1,10 +1,6 @@
-import { fileURLToPath } from "node:url";
 import { migrate } from "./migrate.js";
+import { MIGRATIONS_DIRECTORY } from "./migrationsDirectory.js";
 import { createPool } from "./pool.js";
-
-const MIGRATIONS_DIRECTORY = fileURLToPath(
-  new URL("../../migrations", import.meta.url),
-);
 
 const pool = createPool();
 
