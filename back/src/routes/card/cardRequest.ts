@@ -1,11 +1,11 @@
 import type { CreateCardCommand } from "../../services/card/CreateCard.js";
-import { InvalidRequestError } from "../../middlewares/InvalidRequestError.js";
+import { BadRequestError } from "../../middlewares/httpErrors.js";
 
 type CardUserData = Omit<CreateCardCommand, "ownerId">;
 
 export function parseCardUserData(body: unknown): CardUserData {
   if (!isObject(body)) {
-    throw new InvalidRequestError(
+    throw new BadRequestError(
       "Le corps de la requête doit être un objet JSON.",
     );
   }
@@ -23,7 +23,7 @@ export function parseSearchedTags(tags: unknown): string[] {
 
 function parseString(value: unknown, field: string): string {
   if (!isString(value)) {
-    throw new InvalidRequestError(
+    throw new BadRequestError(
       `Le champ « ${field} » doit être une chaîne de caractères.`,
     );
   }
@@ -32,7 +32,7 @@ function parseString(value: unknown, field: string): string {
 
 function parseNumber(value: unknown, field: string): number {
   if (typeof value !== "number") {
-    throw new InvalidRequestError(`Le champ « ${field} » doit être un nombre.`);
+    throw new BadRequestError(`Le champ « ${field} » doit être un nombre.`);
   }
   return value;
 }
@@ -42,7 +42,7 @@ function parseOptionalStrings(value: unknown, field: string): string[] {
     return [];
   }
   if (!Array.isArray(value) || !value.every(isString)) {
-    throw new InvalidRequestError(
+    throw new BadRequestError(
       `Le champ « ${field} » doit être une liste de chaînes de caractères.`,
     );
   }

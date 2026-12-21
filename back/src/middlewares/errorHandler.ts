@@ -1,7 +1,6 @@
 import type { ErrorRequestHandler } from "express";
 import { InvalidCardError } from "../domain/card/InvalidCardError.js";
 import { HttpError } from "./httpErrors.js";
-import { InvalidRequestError } from "./InvalidRequestError.js";
 
 const UNIQUE_VIOLATION = "23505";
 
@@ -26,9 +25,7 @@ export const errorHandler: ErrorRequestHandler = (
     return;
   }
   if (isUniqueViolation(error)) {
-    response
-      .status(409)
-      .json({ message: "La ressource existe déjà." });
+    response.status(409).json({ message: "La ressource existe déjà." });
     return;
   }
   console.error(error);
@@ -36,9 +33,7 @@ export const errorHandler: ErrorRequestHandler = (
 };
 
 function isInvalidInput(error: unknown): error is Error {
-  return (
-    error instanceof InvalidCardError || error instanceof InvalidRequestError
-  );
+  return error instanceof InvalidCardError;
 }
 
 function isMalformedJson(error: unknown): boolean {
