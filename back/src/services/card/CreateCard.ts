@@ -1,5 +1,5 @@
 import { Card, type NewCard } from "../../domain/card/Card.js";
-import type { CardRepository } from "./CardRepository.js";
+import type { CardRepository } from "../../repositories/CardRepository.js";
 
 export type CreateCardCommand = Omit<NewCard, "id">;
 

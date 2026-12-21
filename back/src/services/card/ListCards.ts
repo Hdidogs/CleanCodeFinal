@@ -1,6 +1,6 @@
 import type { Card } from "../../domain/card/Card.js";
 import { Tags } from "../../domain/card/Tags.js";
-import type { CardRepository } from "./CardRepository.js";
+import type { CardRepository } from "../../repositories/CardRepository.js";
 
 export interface ListCardsQuery {
   readonly ownerId: string;

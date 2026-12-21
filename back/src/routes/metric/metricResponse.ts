@@ -1,5 +1,5 @@
-import type { Comparison } from "../../../domain/metric/Comparison.js";
-import type { Metric } from "../../../domain/metric/Metric.js";
+import type { Comparison } from "../../domain/metric/Comparison.js";
+import type { Metric } from "../../domain/metric/Metric.js";
 
 export interface MetricResponse {
   readonly code: string;

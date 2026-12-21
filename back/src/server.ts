@@ -1,5 +1,5 @@
 import { createApp } from "./app.js";
-import { InMemoryCardRepository } from "./infrastructure/persistence/InMemoryCardRepository.js";
+import { InMemoryCardRepository } from "./repositories/InMemoryCardRepository.js";
 
 const PORT = 8080;
 

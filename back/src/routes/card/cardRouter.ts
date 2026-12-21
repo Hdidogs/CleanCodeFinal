@@ -1,6 +1,6 @@
 import { Router } from "express";
-import type { CreateCard } from "../../../application/card/CreateCard.js";
-import type { ListCards } from "../../../application/card/ListCards.js";
+import type { CreateCard } from "../../services/card/CreateCard.js";
+import type { ListCards } from "../../services/card/ListCards.js";
 import { ANONYMOUS_OWNER_ID } from "../currentOwner.js";
 import { parseCardUserData, parseSearchedTags } from "./cardRequest.js";
 import { toCardResponse } from "./cardResponse.js";

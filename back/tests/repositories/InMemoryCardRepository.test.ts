@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Card } from "../../../src/domain/card/Card.js";
-import { InMemoryCardRepository } from "../../../src/infrastructure/persistence/InMemoryCardRepository.js";
+import { Card } from "../../src/domain/card/Card.js";
+import { InMemoryCardRepository } from "../../src/repositories/InMemoryCardRepository.js";
 
 function cardWith(id: string, ownerId: string, threshold = 80): Card {
   return Card.create({

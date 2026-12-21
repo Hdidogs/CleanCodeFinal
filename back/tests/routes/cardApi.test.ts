@@ -1,8 +1,8 @@
 import type { Express } from "express";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createApp } from "../../../src/app.js";
-import { InMemoryCardRepository } from "../../../src/infrastructure/persistence/InMemoryCardRepository.js";
+import { createApp } from "../../src/app.js";
+import { InMemoryCardRepository } from "../../src/repositories/InMemoryCardRepository.js";
 
 const UUID_V4 =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;

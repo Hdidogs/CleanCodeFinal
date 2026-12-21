@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   CreateCard,
   type CreateCardCommand,
-} from "../../../src/application/card/CreateCard.js";
+} from "../../../src/services/card/CreateCard.js";
 import { InvalidCardError } from "../../../src/domain/card/InvalidCardError.js";
-import { InMemoryCardRepository } from "../../../src/infrastructure/persistence/InMemoryCardRepository.js";
+import { InMemoryCardRepository } from "../../../src/repositories/InMemoryCardRepository.js";
 
 const command: CreateCardCommand = {
   ownerId: "owner-1",

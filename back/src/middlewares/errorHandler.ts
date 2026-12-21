@@ -1,5 +1,5 @@
 import type { ErrorRequestHandler } from "express";
-import { InvalidCardError } from "../../../domain/card/InvalidCardError.js";
+import { InvalidCardError } from "../domain/card/InvalidCardError.js";
 import { InvalidRequestError } from "./InvalidRequestError.js";
 
 export const errorHandler: ErrorRequestHandler = (

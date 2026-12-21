@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { ListCards } from "../../../src/application/card/ListCards.js";
+import { ListCards } from "../../../src/services/card/ListCards.js";
 import { Card } from "../../../src/domain/card/Card.js";
-import { InMemoryCardRepository } from "../../../src/infrastructure/persistence/InMemoryCardRepository.js";
+import { InMemoryCardRepository } from "../../../src/repositories/InMemoryCardRepository.js";
 
 const OWNER_ID = "owner-1";
 

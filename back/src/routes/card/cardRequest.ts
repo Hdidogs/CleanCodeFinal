@@ -1,5 +1,5 @@
-import type { CreateCardCommand } from "../../../application/card/CreateCard.js";
-import { InvalidRequestError } from "../error/InvalidRequestError.js";
+import type { CreateCardCommand } from "../../services/card/CreateCard.js";
+import { InvalidRequestError } from "../../middlewares/InvalidRequestError.js";
 
 type CardUserData = Omit<CreateCardCommand, "ownerId">;
 

@@ -1,5 +1,5 @@
-import type { Card } from "../../../domain/card/Card.js";
-import type { Level } from "../../../domain/card/Level.js";
+import type { Card } from "../../domain/card/Card.js";
+import type { Level } from "../../domain/card/Level.js";
 
 export interface CardResponse {
   readonly id: string;

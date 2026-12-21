@@ -1,7 +1,7 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import { createApp } from "../../../src/app.js";
-import { InMemoryCardRepository } from "../../../src/infrastructure/persistence/InMemoryCardRepository.js";
+import { createApp } from "../../src/app.js";
+import { InMemoryCardRepository } from "../../src/repositories/InMemoryCardRepository.js";
 
 describe("GET /metrics", () => {
   it("returns the five metrics of the contract", async () => {

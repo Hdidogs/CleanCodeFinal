@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import cors from "cors";
 import express, { type Express } from "express";
-import type { CardRepository } from "./application/card/CardRepository.js";
-import { CreateCard } from "./application/card/CreateCard.js";
-import { ListCards } from "./application/card/ListCards.js";
-import { ListMetrics } from "./application/metric/ListMetrics.js";
-import { createCardRouter } from "./infrastructure/http/card/cardRouter.js";
-import { errorHandler } from "./infrastructure/http/error/errorHandler.js";
-import { createMetricRouter } from "./infrastructure/http/metric/metricRouter.js";
+import type { CardRepository } from "./repositories/CardRepository.js";
+import { CreateCard } from "./services/card/CreateCard.js";
+import { ListCards } from "./services/card/ListCards.js";
+import { ListMetrics } from "./services/metric/ListMetrics.js";
+import { createCardRouter } from "./routes/card/cardRouter.js";
+import { errorHandler } from "./middlewares/errorHandler.js";
+import { createMetricRouter } from "./routes/metric/metricRouter.js";
 
 export function createApp(cardRepository: CardRepository): Express {
   const app = express();

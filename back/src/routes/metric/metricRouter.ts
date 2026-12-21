@@ -1,5 +1,5 @@
 import { Router } from "express";
-import type { ListMetrics } from "../../../application/metric/ListMetrics.js";
+import type { ListMetrics } from "../../services/metric/ListMetrics.js";
 import { toMetricResponse } from "./metricResponse.js";
 
 export function createMetricRouter(listMetrics: ListMetrics): Router {

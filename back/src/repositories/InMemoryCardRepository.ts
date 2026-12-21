@@ -1,5 +1,5 @@
-import type { CardRepository } from "../../application/card/CardRepository.js";
-import type { Card } from "../../domain/card/Card.js";
+import type { CardRepository } from "./CardRepository.js";
+import type { Card } from "../domain/card/Card.js";
 
 export class InMemoryCardRepository implements CardRepository {
   private readonly cardsById = new Map<string, Card>();
