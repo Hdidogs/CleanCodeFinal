@@ -111,3 +111,28 @@ body {
   background: #2e7d32;
   color: #fff;
 }
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list__tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #e3f2fd;
+  color: #0b4f8a;
+  font-size: 12px;
+}
+
+.metric-display__comparison {
+  font-weight: 700;
+}
+
+.metric-display__threshold {
+  font-variant-numeric: tabular-nums;
+}
