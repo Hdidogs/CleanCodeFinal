@@ -195,3 +195,43 @@ body {
   font-size: 13px;
   font-weight: 600;
 }
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e4e7eb;
+}
+
+.review-card h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.review-card__position {
+  margin: 0;
+  color: #616e7c;
+  font-size: 13px;
+}
+
+.review-card__measure {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.review-card__measure label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.review-card__waiver {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
