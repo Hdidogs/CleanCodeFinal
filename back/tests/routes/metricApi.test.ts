@@ -5,7 +5,7 @@ import { InMemoryCardRepository } from "../../src/repositories/InMemoryCardRepos
 
 describe("GET /metrics", () => {
   it("returns the five metrics of the contract", async () => {
-    const response = await request(createApp(new InMemoryCardRepository())).get(
+    const response = await request(createApp({ cardRepository: new InMemoryCardRepository() })).get(
       "/metrics",
     );
 

@@ -19,7 +19,7 @@ const errorBody = { message: expect.stringMatching(/.+/) };
 let app: Express;
 
 beforeEach(() => {
-  app = createApp(new InMemoryCardRepository());
+  app = createApp({ cardRepository: new InMemoryCardRepository() });
 });
 
 describe("POST /cards", () => {
@@ -151,7 +151,7 @@ describe("API access", () => {
       new Error("secret detail"),
     );
 
-    const response = await request(createApp(failingRepository)).get("/cards");
+    const response = await request(createApp({ cardRepository: failingRepository })).get("/cards");
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual({
