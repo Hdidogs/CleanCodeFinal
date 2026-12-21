@@ -67,3 +67,18 @@ describe("Card restoration", () => {
     ).toThrow(InvalidCardError);
   });
 });
+
+describe("Card review", () => {
+  it("returns a copy with the new level and review date", () => {
+    const card = Card.create(validCard);
+
+    const reviewed = card.reviewed("LEVEL_2", "2026-12-22");
+
+    expect(reviewed.level).toBe("LEVEL_2");
+    expect(reviewed.lastReviewDate).toBe("2026-12-22");
+    expect(reviewed.id).toBe(card.id);
+    expect(reviewed.threshold).toBe(card.threshold);
+    expect(card.level).toBe("LEVEL_1");
+    expect(card.lastReviewDate).toBeNull();
+  });
+});
