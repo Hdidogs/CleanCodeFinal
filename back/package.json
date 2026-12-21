@@ -12,7 +12,8 @@
     "start": "node dist/server.js",
     "migrate": "tsx src/database/runMigrations.ts",
     "db:up": "docker compose up -d",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
