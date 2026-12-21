@@ -41,3 +41,29 @@ describe("Card creation", () => {
     );
   });
 });
+
+describe("Card restoration", () => {
+  it("keeps the stored level and last review date", () => {
+    const card = Card.restore({
+      ...validCard,
+      level: "LEVEL_4",
+      lastReviewDate: "2026-12-20",
+    });
+
+    expect(card.id).toBe(validCard.id);
+    expect(card.metric.code).toBe(validCard.metricCode);
+    expect(card.level).toBe("LEVEL_4");
+    expect(card.lastReviewDate).toBe("2026-12-20");
+  });
+
+  it("rejects an unknown stored metric", () => {
+    expect(() =>
+      Card.restore({
+        ...validCard,
+        metricCode: "UNKNOWN",
+        level: "LEVEL_1",
+        lastReviewDate: null,
+      }),
+    ).toThrow(InvalidCardError);
+  });
+});
