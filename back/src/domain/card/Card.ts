@@ -15,6 +15,11 @@ export interface NewCard {
   readonly tags: readonly string[];
 }
 
+export interface StoredCard extends NewCard {
+  readonly level: Level;
+  readonly lastReviewDate: string | null;
+}
+
 export class Card {
   private constructor(
     readonly id: string,
@@ -37,6 +42,19 @@ export class Card {
       Tags.from(newCard.tags),
       "LEVEL_1",
       null,
+    );
+  }
+
+  static restore(storedCard: StoredCard): Card {
+    return new Card(
+      storedCard.id,
+      storedCard.ownerId,
+      ModulePath.from(storedCard.module),
+      requireMetric(storedCard.metricCode),
+      Threshold.from(storedCard.threshold),
+      Tags.from(storedCard.tags),
+      storedCard.level,
+      storedCard.lastReviewDate,
     );
   }
 }
