@@ -1,12 +1,13 @@
 import type { Evaluation, Metric } from "../api/types";
-import { formatThreshold } from "../components/MetricDisplay";
+import {
+  COMPARISON_SYMBOLS,
+  formatThreshold,
+} from "../components/MetricDisplay";
 
 const LEVEL_IMPACT = {
   MINOR_DEVIATION: "-1 niveau",
   MAJOR_DEVIATION: "retour niveau 1",
 } as const;
-
-const COMPARISON_SYMBOLS = { AT_LEAST: "≥", AT_MOST: "≤" } as const;
 
 export function formatDeviation(deviationRate: number): string {
   return `${(deviationRate * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;

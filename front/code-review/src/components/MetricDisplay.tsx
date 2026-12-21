@@ -1,6 +1,6 @@
 import type { Comparison, Metric } from "../api/types";
 
-const COMPARISON_SYMBOLS: Record<Comparison, string> = {
+export const COMPARISON_SYMBOLS: Record<Comparison, string> = {
   AT_LEAST: "≥",
   AT_MOST: "≤",
 };
