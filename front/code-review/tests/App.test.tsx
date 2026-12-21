@@ -2,20 +2,17 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
-import { AppRoutes } from "../src/AppRoutes";
-import { ToastProvider } from "../src/notifications/ToastProvider";
+import { App } from "../src/App";
 
 function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <ToastProvider>
-        <AppRoutes />
-      </ToastProvider>
+      <App />
     </MemoryRouter>,
   );
 }
 
-describe("AppRoutes", () => {
+describe("App routes", () => {
   it("shows the cards catalogue on /", () => {
     renderAt("/");
 
