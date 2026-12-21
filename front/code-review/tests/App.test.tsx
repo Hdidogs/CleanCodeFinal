@@ -1,8 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../src/App";
+import * as cardApi from "../src/api/cardApi";
+import * as metricApi from "../src/api/metricApi";
+
+vi.mock("../src/api/cardApi");
+vi.mock("../src/api/metricApi");
 
 function renderAt(path: string) {
   return render(
@@ -13,6 +18,11 @@ function renderAt(path: string) {
 }
 
 describe("App routes", () => {
+  beforeEach(() => {
+    vi.mocked(cardApi.listCards).mockResolvedValue([]);
+    vi.mocked(metricApi.getMetrics).mockResolvedValue([]);
+  });
+
   it("shows the cards catalogue on /", () => {
     renderAt("/");
 
@@ -49,6 +59,18 @@ describe("App routes", () => {
 
     expect(
       screen.getByRole("heading", { name: "Catalogue des fiches" }),
+    ).toBeInTheDocument();
+  });
+
+  it("links the catalogue to today's session", async () => {
+    renderAt("/");
+
+    await userEvent.click(
+      screen.getByRole("link", { name: "Démarrer la session du jour" }),
+    );
+
+    expect(
+      screen.getByRole("heading", { name: "Session de revue" }),
     ).toBeInTheDocument();
   });
 });
