@@ -254,3 +254,18 @@ body {
   background: #e3f2fd;
   color: #0b4f8a;
 }
+
+.tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tag-input__remove {
+  margin-left: 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
