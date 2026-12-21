@@ -57,6 +57,19 @@ export class Card {
       storedCard.lastReviewDate,
     );
   }
+
+  reviewed(level: Level, reviewDate: string): Card {
+    return new Card(
+      this.id,
+      this.ownerId,
+      this.module,
+      this.metric,
+      this.threshold,
+      this.tags,
+      level,
+      reviewDate,
+    );
+  }
 }
 
 function requireMetric(code: string): Metric {
